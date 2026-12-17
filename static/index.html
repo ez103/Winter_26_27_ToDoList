@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Break</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182a55'/%3E%3Cpath d='M16 6v20M7.3 11l17.4 10M7.3 21l17.4-10M13 7.8l3 2.6 3-2.6M13 24.2l3-2.6 3 2.6' stroke='%23dff3fb' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+  (function () {
+    var h = new Date().getHours();
+    document.body.dataset.phase = (h >= 21 || h < 5) ? 'night' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening';
+  })();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="coin-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffeeb0"/><stop offset=".5" stop-color="#f3c24f"/><stop offset="1" stop-color="#d4952a"/>
+    </linearGradient>
+  </defs>
+  <symbol id="coin" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="url(#coin-g)"/>
+    <circle cx="12" cy="12" r="8.3" fill="none" stroke="#c4861f" stroke-opacity=".5" stroke-width="1"/>
+    <path d="M12 6.8v10.4M7.5 9.4l9 5.2M7.5 14.6l9-5.2" stroke="#b07418" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <div class="sky-grad morning"></div>
+  <div class="sky-grad afternoon"></div>
+  <div class="sky-grad evening"></div>
+  <div class="sky-grad night"></div>
+  <div class="stars" id="stars"></div>
+  <div class="aurora" id="aurora"><span></span><span></span><span></span></div>
+  <div class="sun"></div>
+  <div class="moon"></div>
+</div>
+
+<div class="village" aria-hidden="true">
+  <svg id="scene" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice"></svg>
+</div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="meteors" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div class="app">
+  <main class="board">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Winter Break</h1>
+        <p class="range" id="range">Dec 17 – Jan 9</p>
+      </div>
+      <div class="actions">
+        <button class="chip phase" id="phase" type="button" title="Preview other times of day">
+          <span class="phase-icon" id="phaseIcon"></span>
+          <span id="phaseLabel"></span>
+          <span class="phase-clock" id="phaseClock"></span>
+        </button>
+        <button class="chip icon-only" id="sound" type="button" title="Sound"></button>
+        <div class="chip coins" id="coins" title="Coins">
+          <svg class="coin-icon" id="coinIcon"><use href="#coin"/></svg>
+          <span id="coinCount">0</span>
+        </div>
+        <button class="btn-primary" id="openShop" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z M6.5 13V9.5h3V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Village
+        </button>
+      </div>
+    </header>
+
+    <div class="weekdays" aria-hidden="true">
+      <span></span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="shop" id="shop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+  <header class="shop-head">
+    <h2 id="shopTitle">Village</h2>
+    <div class="chip coins small"><svg class="coin-icon"><use href="#coin"/></svg><span id="shopCoins">0</span></div>
+    <span class="shop-progress" id="shopProgress"></span>
+    <button class="icon-btn close" id="closeShop" type="button" title="Close">
+      <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="shop-list" id="shopList"></div>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="village.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Personal app data (created automatically on first run)
+data.json
+data.json.tmp
+data.unreadable-*.json
+app.log
+.port
+__pycache__/
